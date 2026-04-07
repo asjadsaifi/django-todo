@@ -1,0 +1,15 @@
+{% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'todo/style.css' %}">
+<ul>
+    {% for task in tasks %}
+        <li>
+            {% if task.completed %}
+                <s>{{ task.title }}</s>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+            <a href="{% url 'complete_task' task.id %}"></a>
+            <a href="{% url 'delete_task' task.id %}"></a>
+        </li>
+    {% endfor %}
+</ul>
